@@ -96,3 +96,4 @@ E:\learn\MyRentTaskApp\MyRentTask\obj\Debug\net10.0\MyRentTask.csproj.Up2Date
 E:\learn\MyRentTaskApp\MyRentTask\obj\Debug\net10.0\compressed\m9hmihs7tz-{0}-mwgksmqxqz-mwgksmqxqz.gz
 E:\learn\MyRentTaskApp\MyRentTask\obj\Debug\net10.0\compressed\ohna1lylsv-{0}-qyjbm4doq2-qyjbm4doq2.gz
 E:\learn\MyRentTaskApp\MyRentTask\obj\Debug\net10.0\compressed\wz78nmzxoi-{0}-bj5cfm9umv-bj5cfm9umv.gz
+E:\learn\MyRentTaskApp\MyRentTask\obj\Debug\net10.0\MyRentTask.sourcelink.json

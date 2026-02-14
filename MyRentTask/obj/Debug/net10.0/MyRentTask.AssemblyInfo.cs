@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyRentTask")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5cf17c26622602a3f7770391f0c811022d44df78")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyRentTask")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyRentTask")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
