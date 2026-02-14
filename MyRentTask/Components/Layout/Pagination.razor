@@ -1,0 +1,98 @@
+﻿@if (TotalPages > 1)
+{
+    <nav class="d-flex justify-content-center mt-4">
+
+        <ul class="pagination pagination-lg">
+
+            <!-- Previous -->
+            <li class="page-item @(CurrentPage == 1 ? "disabled" : "")">
+                <button class="page-link"
+                        @onclick="() => ChangePage(CurrentPage - 1)">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+            </li>
+
+            <!-- First -->
+            @if (StartPage > 1)
+            {
+                <li class="page-item">
+                    <button class="page-link"
+                            @onclick="() => ChangePage(1)">
+                        1
+                    </button>
+                </li>
+
+                @if (StartPage > 2)
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">...</span>
+                    </li>
+                }
+            }
+
+            <!-- Pages -->
+            @for (int i = StartPage; i <= EndPage; i++)
+            {
+                <li class="page-item @(CurrentPage == i ? "active" : "")">
+                    <button class="page-link"
+                            @onclick="() => ChangePage(i)">
+                        @i
+                    </button>
+                </li>
+            }
+
+            <!-- Last -->
+            @if (EndPage < TotalPages)
+            {
+                @if (EndPage < TotalPages - 1)
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">...</span>
+                    </li>
+                }
+
+                <li class="page-item">
+                    <button class="page-link"
+                            @onclick="() => ChangePage(TotalPages)">
+                        @TotalPages
+                    </button>
+                </li>
+            }
+
+            <!-- Next -->
+            <li class="page-item @(CurrentPage == TotalPages ? "disabled" : "")">
+                <button class="page-link"
+                        @onclick="() => ChangePage(CurrentPage + 1)">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </li>
+
+        </ul>
+
+    </nav>
+}
+
+@code {
+
+    [Parameter]
+    public int CurrentPage { get; set; }
+
+    [Parameter]
+    public int TotalPages { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnPageChanged { get; set; }
+
+    int StartPage => Math.Max(1, CurrentPage - 2);
+
+    int EndPage => Math.Min(TotalPages, CurrentPage + 2);
+
+    async Task ChangePage(int page)
+    {
+        if (page < 1 || page > TotalPages)
+            return;
+
+        await OnPageChanged.InvokeAsync(page);
+    }
+
+}

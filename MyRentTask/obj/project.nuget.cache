@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "TSrX3DI4f6I=",
+  "success": true,
+  "projectFilePath": "E:\\learn\\MyRentTaskApp\\MyRentTask\\MyRentTask.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\nextjs\\.nuget\\packages\\blazor.bootstrap\\3.5.0\\blazor.bootstrap.3.5.0.nupkg.sha512",
+    "C:\\Users\\nextjs\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.3\\microsoft.aspnetcore.app.internal.assets.10.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

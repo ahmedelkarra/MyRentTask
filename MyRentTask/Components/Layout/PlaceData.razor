@@ -1,0 +1,118 @@
+﻿<div class="container w-50">
+    <div class="row g-4">
+
+        @foreach (var i in dataPlaceEach)
+        {
+            <div class="col-md-12">
+
+                <div class="card h-100 shadow-sm border-0">
+
+                    <div class="card-body">
+
+                        <!-- Name + Stars -->
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h5 class="card-title fw-bold mb-1">
+                                @i.name
+                            </h5>
+
+                            <span class="badge bg-warning text-dark">
+                                ⭐ @i.classification_star
+                            </span>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="text-muted small mb-2">
+                            <i class="bi bi-geo-alt"></i>
+                            @i.adress, @i.city_name, @i.country
+                        </div>
+
+                        <!-- Capacity -->
+                        <div class="mb-3">
+                            <span class="badge bg-primary">
+                                Optimal: @i.can_sleep_optimal
+                            </span>
+
+                            <span class="badge bg-secondary">
+                                Max: @i.can_sleep_max
+                            </span>
+                        </div>
+
+                        <!-- Details -->
+                        <div class="row text-center small mb-3">
+
+                            <div class="col-4">
+                                <i class="bi bi-door-open"></i>
+                                <div>@i.bedrooms Bedrooms</div>
+                            </div>
+
+                            <div class="col-4">
+                                <i class="bi bi-house-door"></i>
+                                <div>@i.beds Beds</div>
+                            </div>
+
+                            <div class="col-4">
+                                <i class="bi bi-droplet"></i>
+                                <div>@i.bathrooms Baths</div>
+                            </div>
+
+                        </div>
+
+                        <!-- Payment options -->
+                        <div class="mb-3">
+
+                            @if (i.pay_card == "Y")
+                            {
+                                <span class="badge bg-primary me-1">
+                                    <i class="bi bi-credit-card"></i> Card
+                                </span>
+                            }
+
+                            @if (i.pay_iban == "Y")
+                            {
+                                <span class="badge bg-success me-1">
+                                    <i class="bi bi-bank"></i> IBAN
+                                </span>
+                            }
+
+                            @if (i.pay_casche == "Y")
+                            {
+                                <span class="badge bg-warning text-dark me-1">
+                                    <i class="bi bi-cash"></i> Cash
+                                </span>
+                            }
+
+                        </div>
+
+                        <!-- Instant booking -->
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            @if (i.instant_booking == "Y")
+                            {
+                                <span class="badge bg-success">
+                                    ⚡ Instant Booking
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    No Instant Booking
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+</div>
+
+
+@code {
+    [Parameter]
+    public List<Models.PlaceEachModel> dataPlaceEach { get; set; }
+}

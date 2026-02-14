@@ -1,0 +1,20 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@inject Services.DataService dataService
+
+<PageTitle>Home</PageTitle>
+
+@if (dataInfo != null)
+{
+    <Carousel Data="dataInfo" />
+}
+
+
+@code{
+    public List<Models.DataModel> dataInfo;
+
+    protected override async Task OnInitializedAsync()
+    {
+        dataInfo = await dataService.GetDataAsync();
+    }
+}

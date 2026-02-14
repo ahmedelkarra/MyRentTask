@@ -1,0 +1,30 @@
+﻿<NavLink href="@linkHref" class="text-decoration-none">
+<div class="card">
+    <!-- Photo -->
+    <img class="img-responsive img-responsive-21x9 card-img-top"
+         style="width:100%;height:220px"
+         src="@dataInfo?.picutre_main_url" />
+    <div class="card-body">
+        <h3 class="card-title">@dataInfo?.name</h3>
+        <p class="card-title">@dataInfo?.object_type</p>
+
+        <div class="d-flex justify-content-between align-items-center">
+        <p class="text-secondary">
+            @dataInfo?.city_name, @dataInfo?.country
+        </p>
+        <p>
+                <i class="bi bi-person fs-5"></i>
+                @dataInfo?.can_sleep_optimal, @dataInfo?.can_sleep_max
+        </p>
+        </div>
+    </div>
+</div>
+</NavLink>
+
+@code {
+    private string linkHref => $"/places/{dataInfo?.id_hash}";
+
+    [Parameter]
+    public Models.DataModel dataInfo { get; set; }
+
+}

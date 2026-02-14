@@ -1,0 +1,38 @@
+.NavMenuParent[b-r22mood7xz] {
+    display: flex;
+    padding:5px;
+}
+
+    .NavMenuParent nav[b-r22mood7xz] {
+        display: flex;
+        gap: 20px;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .NavMenuParent nav ul[b-r22mood7xz] {
+        display: flex;
+        gap: 7px;
+        justify-content:center;
+    }
+
+.NavMenuParent nav ul li[b-r22mood7xz]{
+    list-style:none;
+    position:relative;
+}
+
+.NavMenuParent nav ul li[b-r22mood7xz]::after{
+        position:absolute;
+        width:0%;
+        height:1px;
+        content:"";
+        background-color:white;
+        bottom: -2px;
+        left:50%;
+        transform:translate(-50%,0);
+        transition-duration:200ms
+}
+
+    .NavMenuParent nav ul li:hover[b-r22mood7xz]::after {
+        width: 100%;
+    }

@@ -1,0 +1,34 @@
+﻿@page "/places/{id_hash}"
+@rendermode InteractiveServer
+
+@inject MyRentTask.Services.PlaceEachService placeEachService
+@inject MyRentTask.Services.ImagesService imagesService
+
+
+@if (dataImages != null)
+{
+    <CarouselEachPlace dataImages="dataImages" />
+}
+
+@if (dataPlaceEach != null)
+{
+    <PlaceData dataPlaceEach="dataPlaceEach" />
+}
+
+@code {
+
+    [Parameter]
+    public string id_hash { get; set; }
+
+    public List<Models.PlaceEachModel> dataPlaceEach;
+
+    public List<Models.ImageModel> dataImages;
+
+    protected override async Task OnInitializedAsync()
+    {
+        dataImages = await imagesService.GetImagesData(id_hash);
+
+        dataPlaceEach = await placeEachService.GetPlaceEachData(id_hash);
+    }
+
+}
